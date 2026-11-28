@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAPZO – Talk more. Yap more. | Download for Android</title>
+<meta name="description" content="YAPZO is a fast, private messenger with group chats, voice and video calls. Download the free Android app.">
+<meta name="theme-color" content="#0F0824">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YAPZO – Talk more. Yap more.">
+<meta property="og:description" content="Fast, private messaging with group chats and calls. Download for Android.">
+<meta property="og:image" content="https://yapzo.pages.dev/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#0F0824;--ink2:#1A1040;--line:#32256B;--violet:#6D2CFF;--pink:#FF3FB4;--sun:#FFD23F;--text:#F3EDFF;--mute:#B9ABE3}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:400 1.05rem/1.6 system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;color:var(--text);background:var(--ink);background-image:radial-gradient(60rem 36rem at 15% -10%,#3A1A9A66,transparent 70%)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.bar{position:sticky;top:0;z-index:5;background:#0F0824E6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;letter-spacing:-.01em;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:10px}
+.bar nav{margin-left:auto;display:flex;align-items:center;gap:22px}
+.bar nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:.95rem}
+.bar nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--sun);color:#1A0B3B!important;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px;box-shadow:0 8px 28px #FFD23F33;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:9px 18px;font-size:.92rem;box-shadow:none}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:64px 0 80px}
+h1{font-size:clamp(3rem,8vw,5.4rem);line-height:.98;font-weight:900;letter-spacing:-.035em}
+.lead{max-width:34rem;margin:22px 0 30px;color:var(--mute);font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.cta .alt{font-weight:700;color:var(--text)}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;color:var(--mute);font-size:.92rem}
+.facts div{padding:0 18px;border-left:1px solid var(--line)}
+.facts div:first-child{padding-left:0;border:0}
+.facts b{display:block;color:var(--text);font-size:1rem}
+#note{margin-top:18px;padding:12px 16px;border-radius:12px;background:var(--ink2);border:1px solid var(--line);color:var(--mute);font-size:.95rem}
+/* phone */
+.phone{justify-self:center;width:290px;border:9px solid #2B1C6B;border-radius:42px;background:#0C0620;padding:14px;box-shadow:0 30px 80px #6D2CFF55;display:flex;flex-direction:column;min-height:540px}
+.ph-top{display:flex;align-items:center;gap:10px;padding:6px 4px 14px;border-bottom:1px solid var(--line)}
+.ph-top img{width:34px;height:34px;border-radius:10px}
+.ph-top b{display:block;line-height:1.1}
+.ph-top small{color:#5BE59A;font-size:.78rem}
+.chat{flex:1;display:flex;flex-direction:column;gap:12px;padding:18px 2px}
+.msg{max-width:82%;padding:10px 14px;border-radius:18px;font-size:.95rem;line-height:1.35;opacity:0;animation:pop .45s var(--d) forwards}
+.msg small{display:block;margin-top:3px;font-size:.68rem;opacity:.65}
+.in{background:#251A55;border-bottom-left-radius:6px}
+.out{align-self:flex-end;background:linear-gradient(135deg,var(--violet),#9A3CFF);border-bottom-right-radius:6px}
+.voice{display:flex;align-items:center;gap:10px}
+.voice i{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--violet);display:grid;place-items:center;font-size:.7rem;font-style:normal}
+.voice span{display:flex;align-items:center;gap:3px;height:22px}
+.voice span em{width:3px;border-radius:2px;background:#ffffffcc}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.compose{display:flex;align-items:center;gap:8px;background:#1B1245;border-radius:999px;padding:6px 6px 6px 16px;color:var(--mute);font-size:.88rem}
+.compose i{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--sun);color:#1A0B3B;display:grid;place-items:center;font-style:normal;font-weight:900}
+/* sections */
+section.s{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.025em;font-weight:900;max-width:30rem}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 36px;margin-top:44px}
+.feats h3{font-size:1.15rem;margin:14px 0 6px}
+.feats p{color:var(--mute);font-size:.98rem}
+.chip{width:46px;height:46px;border-radius:14px;background:var(--ink2);border:1px solid var(--line);display:grid;place-items:center;font-size:1.4rem}
+.steps{list-style:none;padding:0;counter-reset:s;margin-top:40px;display:grid;gap:18px;max-width:40rem}
+.steps li{counter-increment:s;display:flex;gap:18px;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--violet);display:grid;place-items:center;font-weight:900}
+.steps b{display:block}
+.steps span{color:var(--mute)}
+.hash{margin-top:36px;max-width:40rem;background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.hash summary{cursor:pointer;font-weight:700}
+.hash code{display:block;margin-top:10px;word-break:break-all;font:.82rem/1.5 ui-monospace,Consolas,monospace;color:var(--mute)}
+.faq{margin-top:36px;max-width:44rem}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.08rem}
+.faq p{margin-top:10px;color:var(--mute)}
+.end{text-align:center;padding:84px 0}
+.end h2{margin:0 auto 28px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px}.feats{grid-template-columns:1fr 1fr}.bar nav a:not(.btn){display:none}}
+@media(max-width:520px){.feats{grid-template-columns:1fr}.facts div{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){.msg{animation:none;opacity:1}html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo-192.png" alt="" width="36" height="36">YAPZO</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+      <a class="btn sm" href="/downloads/YAPZO.apk" download>Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Talk more.<br>Yap more.</h1>
+      <p class="lead">YAPZO is a fast, private messenger for staying close to friends and family. Chat one-to-one or in groups, and jump on a voice or video call anytime.</p>
+      <div class="cta">
+        <a class="btn" href="/downloads/YAPZO.apk" download>Download for Android</a>
+        <a class="alt" href="#install">How to install</a>
+      </div>
+      <div class="facts">
+        <div><b>Version 1.0</b>Latest</div>
+        <div><b>67.6 MB</b>Download size</div>
+        <div><b>Android</b>Works on</div>
+      </div>
+      <p id="note" hidden>This file is an Android app. Open this page on your Android phone to install YAPZO.</p>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="ph-top"><img src="assets/logo-192.png" alt=""><div><b>YAPZO</b><small>Online</small></div></div>
+      <div class="chat">
+        <div class="msg in" style="--d:.5s">কি খবর? 👋<small>9:40 PM</small></div>
+        <div class="msg out" style="--d:1.5s">Yapzo is awesome! 😍<small>9:41 PM ✓✓</small></div>
+        <div class="msg in" style="--d:2.5s">Totally! Calling you now 📞<small>9:42 PM</small></div>
+        <div class="msg out voice" style="--d:3.5s"><i>▶</i><span><em style="height:8px"></em><em style="height:16px"></em><em style="height:11px"></em><em style="height:20px"></em><em style="height:13px"></em><em style="height:18px"></em><em style="height:9px"></em><em style="height:15px"></em></span>0:12</div>
+      </div>
+      <div class="compose">Type a message…<i>➤</i></div>
+    </div>
+  </div>
+
+  <section class="s" id="features">
+    <div class="wrap">
+      <h2>Everything you need to keep the chat going</h2>
+      <div class="feats">
+        <div><div class="chip">⚡</div><h3>Fast messaging</h3><p>Send texts, emoji and replies that arrive in a blink.</p></div>
+        <div><div class="chip">👥</div><h3>Group chats</h3><p>Bring family, friends or classmates into one place and chat together.</p></div>
+        <div><div class="chip">📞</div><h3>Voice and video calls</h3><p>Call anyone you chat with, face to face or voice only.</p></div>
+        <div><div class="chip">🔒</div><h3>End-to-end encryption</h3><p>Your private chats are locked so only the people in them can read them.</p></div>
+        <div><div class="chip">🖼️</div><h3>Photos, files and voice notes</h3><p>Share pictures, documents and quick voice messages in any chat.</p></div>
+        <div><div class="chip">😍</div><h3>Stickers and reactions</h3><p>Say it with stickers, emoji and one-tap reactions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="install">
+    <div class="wrap">
+      <h2>Install YAPZO in three steps</h2>
+      <ol class="steps">
+        <li><div><b>Download the file</b><span>Tap Download for Android. The file is called YAPZO.apk.</span></div></li>
+        <li><div><b>Allow the install</b><span>Open the file. If Android asks, turn on Install unknown apps for your browser, then go back.</span></div></li>
+        <li><div><b>Tap Install and start yapping</b><span>Open YAPZO, create your account and say hi.</span></div></li>
+      </ol>
+      <details class="hash">
+        <summary>Verify your download (optional)</summary>
+        <code>SHA-256: 41d5efae8ba0d2aa423f8ad23496c15f59bc48b7f943ed42f92ea446863e664c</code>
+      </details>
+    </div>
+  </section>
+
+  <section class="s" id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details><summary>Is YAPZO free?</summary><p>Yes. Downloading and using YAPZO is free.</p></details>
+        <details><summary>Why does Android show a warning when I install?</summary><p>YAPZO is installed from this website instead of the Play Store, so Android asks you to confirm. Only download the file from this page.</p></details>
+        <details><summary>How do I update?</summary><p>Download the newest file from this page and install it over the old one. You don't need to uninstall first.</p></details>
+        <details><summary>Is there an iPhone version?</summary><p>Not yet. YAPZO is available for Android only.</p></details>
+        <details><summary>How do I contact you?</summary><p>Email us at support@yourdomain.com.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="s end">
+    <div class="wrap">
+      <h2>Ready to start yapping?</h2>
+      <a class="btn" href="/downloads/YAPZO.apk" download>Download YAPZO</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 YAPZO</span><span>Talk more. Yap more.</span></div>
+</footer>
+
+<script>
+if(!/Android/i.test(navigator.userAgent)){document.getElementById('note').hidden=false}
+</script>
+</body>
+</html>
