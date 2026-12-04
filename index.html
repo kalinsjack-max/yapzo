@@ -4,24 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YAPZO – Talk more. Yap more. | Download for Android</title>
-<meta name="description" content="YAPZO is a fast, private messenger with group chats, voice and video calls. Download the free Android app.">
+<meta name="description" content="YAPZO is a fast, private messenger with group chats, voice and video calls, stories and a friends feed. Download the free Android app.">
 <meta name="theme-color" content="#0F0824">
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="YAPZO – Talk more. Yap more.">
-<meta property="og:description" content="Fast, private messaging with group chats and calls. Download for Android.">
+<meta property="og:description" content="Fast, private messaging with group chats, calls, stories and a friends feed. Download for Android.">
 <meta property="og:image" content="https://yapzo.pages.dev/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--ink:#0F0824;--ink2:#1A1040;--line:#32256B;--violet:#6D2CFF;--pink:#FF3FB4;--sun:#FFD23F;--text:#F3EDFF;--mute:#B9ABE3}
+:root{--ink:#0F0824;--ink2:#1A1040;--ink3:#251A55;--line:#32256B;--violet:#6D2CFF;--pink:#FF3FB4;--sun:#FFD23F;--green:#5BE59A;--text:#F3EDFF;--mute:#B9ABE3}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font:400 1.05rem/1.6 system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;color:var(--text);background:var(--ink);background-image:radial-gradient(60rem 36rem at 15% -10%,#3A1A9A66,transparent 70%)}
+body{font:400 1.05rem/1.6 system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;color:var(--text);background:var(--ink);background-image:radial-gradient(60rem 36rem at 15% -10%,#3A1A9A66,transparent 70%),radial-gradient(44rem 30rem at 100% 38%,#FF3FB41A,transparent 70%);background-repeat:no-repeat}
 img{max-width:100%;display:block}
 a{color:inherit}
+button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+/* ---------- top bar ---------- */
 .bar{position:sticky;top:0;z-index:5;background:#0F0824E6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;letter-spacing:-.01em;text-decoration:none}
@@ -32,6 +35,8 @@ a{color:inherit}
 .btn{display:inline-block;background:var(--sun);color:#1A0B3B!important;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px;box-shadow:0 8px 28px #FFD23F33;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.sm{padding:9px 18px;font-size:.92rem;box-shadow:none}
+
+/* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:64px 0 80px}
 h1{font-size:clamp(3rem,8vw,5.4rem);line-height:.98;font-weight:900;letter-spacing:-.035em}
 .lead{max-width:34rem;margin:22px 0 30px;color:var(--mute);font-size:1.15rem}
@@ -42,31 +47,143 @@ h1{font-size:clamp(3rem,8vw,5.4rem);line-height:.98;font-weight:900;letter-spaci
 .facts div:first-child{padding-left:0;border:0}
 .facts b{display:block;color:var(--text);font-size:1rem}
 #note{margin-top:18px;padding:12px 16px;border-radius:12px;background:var(--ink2);border:1px solid var(--line);color:var(--mute);font-size:.95rem}
-/* phone */
-.phone{justify-self:center;width:290px;border:9px solid #2B1C6B;border-radius:42px;background:#0C0620;padding:14px;box-shadow:0 30px 80px #6D2CFF55;display:flex;flex-direction:column;min-height:540px}
-.ph-top{display:flex;align-items:center;gap:10px;padding:6px 4px 14px;border-bottom:1px solid var(--line)}
+.also{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;max-width:34rem}
+.also span{padding:6px 13px;border-radius:999px;background:var(--ink2);border:1px solid var(--line);color:var(--mute);font-size:.86rem;font-weight:600}
+
+/* ---------- the phone (used in hero and in the preview) ---------- */
+.phone{justify-self:center;width:290px;border:9px solid #2B1C6B;border-radius:42px;background:#0C0620;padding:14px;box-shadow:0 30px 80px #6D2CFF55;display:flex;flex-direction:column;min-height:560px;position:relative}
+.ph-top{display:flex;align-items:center;gap:10px;padding:6px 4px 12px;border-bottom:1px solid var(--line)}
 .ph-top img{width:34px;height:34px;border-radius:10px}
 .ph-top b{display:block;line-height:1.1}
-.ph-top small{color:#5BE59A;font-size:.78rem}
-.chat{flex:1;display:flex;flex-direction:column;gap:12px;padding:18px 2px}
-.msg{max-width:82%;padding:10px 14px;border-radius:18px;font-size:.95rem;line-height:1.35;opacity:0;animation:pop .45s var(--d) forwards}
-.msg small{display:block;margin-top:3px;font-size:.68rem;opacity:.65}
-.in{background:#251A55;border-bottom-left-radius:6px}
+.ph-top small{color:var(--green);font-size:.78rem}
+.av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff;background:linear-gradient(135deg,var(--violet),var(--pink));position:relative}
+.av.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid #0C0620}
+.av.sm{width:22px;height:22px;font-size:.6rem}
+.chat{flex:1;display:flex;flex-direction:column;gap:9px;padding:14px 2px 10px}
+.msg{position:relative;max-width:84%;padding:9px 13px;border-radius:18px;font-size:.92rem;line-height:1.35}
+.msg small{display:block;margin-top:3px;font-size:.66rem;opacity:.65}
+.in{background:var(--ink3);border-bottom-left-radius:6px}
 .out{align-self:flex-end;background:linear-gradient(135deg,var(--violet),#9A3CFF);border-bottom-right-radius:6px}
+.hero .msg{opacity:0;animation:pop .45s var(--d) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 .voice{display:flex;align-items:center;gap:10px}
 .voice i{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--violet);display:grid;place-items:center;font-size:.7rem;font-style:normal}
 .voice span{display:flex;align-items:center;gap:3px;height:22px}
 .voice span em{width:3px;border-radius:2px;background:#ffffffcc}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.react{position:absolute;bottom:-11px;right:10px;background:#1B1245;border:1px solid var(--line);border-radius:999px;padding:1px 7px;font-size:.78rem}
+.react.l{right:auto;left:10px}
+.pin{display:flex;align-items:center;gap:8px;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:.78rem;color:var(--mute);margin:8px 0 0}
+.pin b{color:var(--text)}
+.seen{align-self:flex-end;display:flex;align-items:center;gap:6px;font-size:.68rem;color:var(--mute);margin-top:-2px}
+.call-pill{align-self:center;display:flex;align-items:center;gap:10px;background:var(--ink3);border-radius:999px;padding:7px 14px 7px 8px;font-size:.8rem}
+.call-pill i{width:28px;height:28px;border-radius:50%;background:#FF4D6A33;color:#FF6B81;display:grid;place-items:center;font-style:normal}
+.call-pill b{display:block;line-height:1.15}
+.call-pill u{color:#B79CFF;text-decoration:none;font-weight:700;margin-left:4px}
+.dots{display:inline-flex;gap:4px;align-items:center}
+.dots em{width:7px;height:7px;border-radius:50%;background:var(--pink);animation:bob 1.1s infinite}
+.dots em:nth-child(2){animation-delay:.15s}.dots em:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
 .compose{display:flex;align-items:center;gap:8px;background:#1B1245;border-radius:999px;padding:6px 6px 6px 16px;color:var(--mute);font-size:.88rem}
 .compose i{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--sun);color:#1A0B3B;display:grid;place-items:center;font-style:normal;font-weight:900}
-/* sections */
-section.s{padding:72px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.025em;font-weight:900;max-width:30rem}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 36px;margin-top:44px}
-.feats h3{font-size:1.15rem;margin:14px 0 6px}
-.feats p{color:var(--mute);font-size:.98rem}
-.chip{width:46px;height:46px;border-radius:14px;background:var(--ink2);border:1px solid var(--line);display:grid;place-items:center;font-size:1.4rem}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:16px;overflow:hidden;width:190px}
+.pics div{height:70px}
+.pics div:nth-child(1){background:linear-gradient(135deg,#FF8A5B,#FF3FB4)}
+.pics div:nth-child(2){background:linear-gradient(135deg,#6D2CFF,#3FB8FF)}
+.pics div:nth-child(3){background:linear-gradient(135deg,#FFD23F,#FF8A5B);grid-column:1/3;height:60px}
+
+/* ---------- sections ---------- */
+section.s{padding:76px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.025em;font-weight:900;max-width:32rem}
+.sub{max-width:36rem;margin-top:14px;color:var(--mute)}
+
+/* ---------- preview with tabs ---------- */
+.show{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-top:44px}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tab{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:18px;padding:14px 16px;cursor:pointer;color:var(--mute);transition:background .2s,border-color .2s,color .2s}
+.tab .chip{grid-row:span 2}
+.tab b{font-size:1.08rem;color:var(--text)}
+.tab span.d{font-size:.92rem;line-height:1.4;display:none}
+.tab:hover{background:#ffffff08}
+.tab[aria-selected="true"]{background:var(--ink2);border-color:var(--line)}
+.tab[aria-selected="true"] span.d{display:block}
+.chip{width:44px;height:44px;border-radius:14px;background:var(--ink2);border:1px solid var(--line);display:grid;place-items:center;font-size:1.35rem}
+.tab[aria-selected="true"] .chip{background:linear-gradient(135deg,var(--violet),var(--pink));border-color:transparent}
+.stage{display:grid;place-items:center}
+.stage .phone{min-height:600px}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.on{display:flex;animation:swap .35s ease}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* feed mock */
+.stories{display:flex;gap:10px;padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.stories div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.66rem;color:var(--mute)}
+.ring{width:42px;height:42px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--violet),var(--pink))}
+.ring.seen{background:#4a3f7a}
+.ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2a1d66;border:2px solid #0C0620;font-style:normal;font-weight:800;font-size:.8rem;color:#fff}
+.post{padding:12px 0;border-bottom:1px solid var(--line)}
+.post .who{display:flex;align-items:center;gap:9px;font-size:.84rem}
+.post .who small{display:block;color:var(--mute);font-size:.7rem}
+.post p{margin:8px 0;font-size:.9rem;line-height:1.4}
+.post .img{height:116px;border-radius:12px;background:linear-gradient(135deg,#3FB8FF,#6D2CFF 55%,#FF3FB4);margin-bottom:8px}
+.counts{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute);padding-bottom:6px}
+.acts{display:flex;justify-content:space-around;font-size:.78rem;color:var(--mute);border-top:1px solid var(--line);padding-top:7px}
+.rbar{display:flex;gap:2px;align-self:flex-start;background:#1B1245;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:1.15rem;margin:2px 0 8px 10px;box-shadow:0 8px 22px #0008}
+
+/* call mock */
+.callscr{flex:1;border-radius:26px;margin:-4px;background:radial-gradient(18rem 14rem at 20% 0%,#6D2CFF88,transparent 70%),radial-gradient(16rem 14rem at 90% 100%,#FF3FB466,transparent 70%),#160A3A;display:flex;flex-direction:column;align-items:center;padding:20px 12px 18px;text-align:center}
+.callscr .tag{font-size:.72rem;background:#ffffff1f;border-radius:999px;padding:3px 11px}
+.callscr h4{font-size:1.45rem;margin-top:12px}
+.callscr .st{color:#ffffffcc;font-size:.92rem}
+.rings{position:relative;width:120px;height:120px;margin:26px 0 10px;display:grid;place-items:center}
+.rings::before,.rings::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #FF3FB488;animation:ripple 2.4s infinite}
+.rings::after{animation-delay:1.2s}
+@keyframes ripple{from{transform:scale(.8);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.rings .av{width:92px;height:92px;font-size:2rem;border:3px solid #fff3}
+.ctrl{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.ctrl .row{display:flex;justify-content:space-evenly;width:100%;background:#0006;border-radius:26px;padding:10px 4px;font-size:.62rem;color:#ffffffcc}
+.ctrl .row div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ctrl .row i{width:44px;height:44px;border-radius:50%;background:#ffffff2b;display:grid;place-items:center;font-style:normal;font-size:1.1rem}
+.endb{width:60px;height:60px;border-radius:50%;background:linear-gradient(#FF6B6B,#E11D48);display:grid;place-items:center;font-size:1.4rem;box-shadow:0 0 24px #EF444488}
+
+/* story + notes mock */
+.notes{display:flex;gap:14px;padding:16px 0 4px}
+.notes div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.66rem;color:var(--mute)}
+.bub{max-width:70px;background:var(--ink3);border-radius:12px;padding:4px 7px;font-size:.62rem;color:var(--text);text-align:center;line-height:1.2}
+.sheet{margin-top:auto;background:#160E3D;border:1px solid var(--line);border-radius:22px 22px 8px 8px;padding:14px 14px 10px}
+.sheet h5{font-size:1rem}
+.sheet small{color:var(--mute)}
+.vrow{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:.84rem}
+.vrow span{margin-left:auto;font-size:1.15rem}
+.vrow small{display:block;font-size:.68rem}
+.storyview{border-radius:18px;background:linear-gradient(160deg,#6D2CFF,#FF3FB4);height:118px;margin-top:10px;display:grid;place-items:center;font-weight:800;font-size:1.05rem;text-align:center;padding:10px}
+.eye{align-self:center;margin-top:10px;background:#0008;border-radius:999px;padding:5px 14px;font-size:.78rem}
+
+/* profile mock */
+.cover{height:96px;border-radius:16px;background:linear-gradient(120deg,#3FB8FF,#6D2CFF 55%,#FF3FB4)}
+.pid{display:flex;align-items:flex-end;gap:10px;margin:-30px 0 8px 10px}
+.pid .av{width:64px;height:64px;font-size:1.5rem;border:3px solid #0C0620}
+.pid b{font-size:1.05rem}
+.pid small{display:block;color:var(--mute);font-size:.72rem}
+.ptabs{display:flex;justify-content:space-around;font-size:.76rem;color:var(--mute);border-bottom:1px solid var(--line);margin-top:6px}
+.ptabs span{padding:7px 0;border-bottom:3px solid transparent}
+.ptabs .on{color:var(--violet);color:#B79CFF;border-color:var(--violet);font-weight:800}
+.intro{padding-top:10px;font-size:.82rem;display:grid;gap:7px}
+.intro div{display:flex;gap:9px;align-items:center}
+.intro i{width:26px;height:26px;border-radius:8px;background:#6D2CFF2e;display:grid;place-items:center;font-style:normal;font-size:.8rem}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center;font-size:.66rem;color:var(--mute)}
+.fgrid .av{width:46px;height:46px;margin:0 auto 3px}
+
+/* ---------- feature groups ---------- */
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:40px}
+.grp{padding:30px 0;border-top:1px solid var(--line)}
+.grp header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.grp h3{font-size:1.25rem;line-height:1.2}
+.grp p{color:var(--mute);margin-bottom:12px;font-size:.98rem}
+.grp ul{list-style:none;padding:0;display:grid;gap:8px}
+.grp li{position:relative;padding-left:26px;font-size:.98rem}
+.grp li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;height:6px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg) translateY(-30%)}
+
+/* ---------- install / faq / end ---------- */
 .steps{list-style:none;padding:0;counter-reset:s;margin-top:40px;display:grid;gap:18px;max-width:40rem}
 .steps li{counter-increment:s;display:flex;gap:18px;align-items:flex-start}
 .steps li::before{content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--violet);display:grid;place-items:center;font-weight:900}
@@ -83,9 +200,20 @@ h2{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.1;letter-spacing:-.025em;fon
 .end h2{margin:0 auto 28px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px}.feats{grid-template-columns:1fr 1fr}.bar nav a:not(.btn){display:none}}
-@media(max-width:520px){.feats{grid-template-columns:1fr}.facts div{padding:0 12px}}
-@media(prefers-reduced-motion:reduce){.msg{animation:none;opacity:1}html{scroll-behavior:auto}.btn{transition:none}}
+
+@media(max-width:900px){
+  .hero,.show{grid-template-columns:1fr}
+  .hero{padding-top:40px}
+  .stage{order:-1}
+  .groups{grid-template-columns:1fr}
+  .bar nav a:not(.btn){display:none}
+}
+@media(max-width:520px){.facts div{padding:0 12px}.phone{width:270px}}
+@media(prefers-reduced-motion:reduce){
+  .hero .msg{animation:none;opacity:1}
+  .screen.on,.dots em,.rings::before,.rings::after{animation:none}
+  html{scroll-behavior:auto}.btn,.tab{transition:none}
+}
 </style>
 </head>
 <body>
@@ -94,24 +222,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <a class="brand" href="#top"><img src="assets/logo-192.png" alt="" width="36" height="36">YAPZO</a>
     <nav aria-label="Main">
       <a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a>
-      <a class="btn sm" href="https://github.com/kalinsjack-max/yapzo/releases/download/v4.0/YAPZO.apk" download>Download</a>
+      <a class="btn sm" href="https://github.com/kalinsjack-max/yapzo/releases/download/v5.0/YAPZO.apk" download>Download</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
+  <!-- ================= HERO ================= -->
   <div class="wrap hero">
     <div>
       <h1>Talk more.<br>Yap more.</h1>
-      <p class="lead">YAPZO is a fast, private messenger for staying close to friends and family. Chat one-to-one or in groups, and jump on a voice or video call anytime.</p>
+      <p class="lead">YAPZO is a fast, private messenger for staying close to friends and family. Chat one-to-one or in groups, jump on a voice or video call, and share stories and posts with the people you care about.</p>
       <div class="cta">
-        <a class="btn" href="https://github.com/kalinsjack-max/yapzo/releases/download/v4.0/YAPZO.apk" download>Download for Android</a>
+        <a class="btn" href="https://github.com/kalinsjack-max/yapzo/releases/download/v5.0/YAPZO.apk" download>Download for Android</a>
         <a class="alt" href="#install">How to install</a>
       </div>
       <div class="facts">
         <div><b>Version 4.0</b>Latest</div>
         <div><b>67.6 MB</b>Download size</div>
         <div><b>Android</b>Works on</div>
+      </div>
+      <div class="also" aria-label="What is inside">
+        <span>Chats</span><span>Groups</span><span>Voice and video calls</span><span>Stories and notes</span><span>Friends feed</span><span>App lock</span>
       </div>
       <p id="note" hidden>This file is an Android app. Open this page on your Android phone to install YAPZO.</p>
     </div>
@@ -120,28 +252,218 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div class="ph-top"><img src="assets/logo-192.png" alt=""><div><b>YAPZO</b><small>Online</small></div></div>
       <div class="chat">
         <div class="msg in" style="--d:.5s">কি খবর? 👋<small>9:40 PM</small></div>
-        <div class="msg out" style="--d:1.5s">Yapzo is awesome! 😍<small>9:41 PM ✓✓</small></div>
+        <div class="msg out" style="--d:1.5s">Yapzo is awesome! 😍<small>9:41 PM ✓✓</small><span class="react">❤️ 2</span></div>
         <div class="msg in" style="--d:2.5s">Totally! Calling you now 📞<small>9:42 PM</small></div>
         <div class="msg out voice" style="--d:3.5s"><i>▶</i><span><em style="height:8px"></em><em style="height:16px"></em><em style="height:11px"></em><em style="height:20px"></em><em style="height:13px"></em><em style="height:18px"></em><em style="height:9px"></em><em style="height:15px"></em></span>0:12</div>
+        <div class="msg in" style="--d:4.6s;padding:11px 14px"><span class="dots"><em></em><em></em><em></em></span></div>
       </div>
       <div class="compose">Type a message…<i>➤</i></div>
     </div>
   </div>
 
-  <section class="s" id="features">
+  <!-- ================= PREVIEW ================= -->
+  <section class="s" id="preview">
     <div class="wrap">
-      <h2>Everything you need to keep the chat going</h2>
-      <div class="feats">
-        <div><div class="chip">⚡</div><h3>Fast messaging</h3><p>Send texts, emoji and replies that arrive in a blink.</p></div>
-        <div><div class="chip">👥</div><h3>Group chats</h3><p>Bring family, friends or classmates into one place and chat together.</p></div>
-        <div><div class="chip">📞</div><h3>Voice and video calls</h3><p>Call anyone you chat with, face to face or voice only.</p></div>
-        <div><div class="chip">🔒</div><h3>End-to-end encryption</h3><p>Your private chats are locked so only the people in them can read them.</p></div>
-        <div><div class="chip">🖼️</div><h3>Photos, files and voice notes</h3><p>Share pictures, documents and quick voice messages in any chat.</p></div>
-        <div><div class="chip">😍</div><h3>Stickers and reactions</h3><p>Say it with stickers, emoji and one-tap reactions.</p></div>
+      <h2>One app for chatting, calling and sharing</h2>
+      <p class="sub">Pick a part of YAPZO to see how it looks.</p>
+      <div class="show">
+        <div class="tabs" role="tablist" aria-label="Parts of YAPZO">
+          <button class="tab" role="tab" id="t-chat" aria-controls="p-chat" aria-selected="true"><span class="chip" aria-hidden="true">💬</span><b>Chats</b><span class="d">Reply with a swipe, react to any message, edit or unsend, pin what matters and see who has read it.</span></button>
+          <button class="tab" role="tab" id="t-feed" aria-controls="p-feed" aria-selected="false" tabindex="-1"><span class="chip" aria-hidden="true">📰</span><b>Feed</b><span class="d">Post photos and thoughts, react, comment, reply and share, just like with your friends in real life.</span></button>
+          <button class="tab" role="tab" id="t-call" aria-controls="p-call" aria-selected="false" tabindex="-1"><span class="chip" aria-hidden="true">📞</span><b>Calls</b><span class="d">Voice and video calls that show Calling, then Ringing, then connect. Missed calls appear right in the chat.</span></button>
+          <button class="tab" role="tab" id="t-story" aria-controls="p-story" aria-selected="false" tabindex="-1"><span class="chip" aria-hidden="true">✨</span><b>Stories and notes</b><span class="d">Share a moment for 24 hours. See who watched and who reacted. Leave a short note above your photo.</span></button>
+          <button class="tab" role="tab" id="t-prof" aria-controls="p-prof" aria-selected="false" tabindex="-1"><span class="chip" aria-hidden="true">🙂</span><b>Profile</b><span class="d">A full profile with your posts, details, friends and photos, in tabs that are easy to browse.</span></button>
+        </div>
+
+        <div class="stage">
+          <div class="phone" aria-hidden="true">
+            <!-- chat -->
+            <div class="screen on" id="p-chat" role="tabpanel" aria-labelledby="t-chat">
+              <div class="ph-top"><div class="av on">A</div><div><b>Ayesha</b><small>Active now</small></div></div>
+              <div class="pin">📌 <span><b>Pinned</b> · Dinner at 8 on Friday</span></div>
+              <div class="chat">
+                <div class="msg in">Look what I found 😍<span class="react l">😂 1</span></div>
+                <div class="pics" style="align-self:flex-start"><div></div><div></div><div></div></div>
+                <div class="msg out" style="margin-top:6px">Love it! Sending to the group<small>edited</small><span class="react">❤️ 3</span></div>
+                <div class="call-pill"><i>✆</i><div><b>Missed voice call</b>9:12 PM<u>Call back</u></div></div>
+                <div class="seen"><span>Seen</span><div class="av sm">A</div></div>
+                <div class="msg in" style="padding:11px 14px"><span class="dots"><em></em><em></em><em></em></span></div>
+              </div>
+              <div class="compose">Type a message…<i>➤</i></div>
+            </div>
+            <!-- feed -->
+            <div class="screen" id="p-feed" role="tabpanel" aria-labelledby="t-feed">
+              <div class="ph-top"><img src="assets/logo-192.png" alt=""><div><b>Feed</b><small>Friends</small></div></div>
+              <div class="stories">
+                <div><span class="ring"><i>+</i></span>You</div>
+                <div><span class="ring"><i>R</i></span>Rafi</div>
+                <div><span class="ring"><i>M</i></span>Mim</div>
+                <div><span class="ring seen"><i>T</i></span>Tania</div>
+              </div>
+              <div class="post">
+                <div class="who"><div class="av">R</div><div><b>Rafi</b><small>2h ago · Friends</small></div></div>
+                <p>Best sunset of the year 🌅</p>
+                <div class="img"></div>
+                <div class="rbar">👍❤️🤗😆😮😢😡</div>
+                <div class="counts"><span>👍❤️ 24</span><span>6 comments · 2 shares</span></div>
+                <div class="acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+              </div>
+              <div class="post" style="border:0"><div class="who"><div class="av">M</div><div><b>Mim</b><small>5h ago · feeling 😊 happy</small></div></div></div>
+            </div>
+            <!-- call -->
+            <div class="screen" id="p-call" role="tabpanel" aria-labelledby="t-call">
+              <div class="callscr">
+                <span class="tag">YAPZO video call</span>
+                <h4>Rafi</h4>
+                <div class="st">Ringing…</div>
+                <div class="rings"><div class="av">R</div></div>
+                <div class="ctrl">
+                  <div class="row"><div><i>🎙</i>Mute</div><div><i>🔊</i>Speaker</div><div><i>🎥</i>Camera</div><div><i>⟲</i>Flip</div></div>
+                  <div><div class="endb">✆</div></div>
+                </div>
+              </div>
+            </div>
+            <!-- stories -->
+            <div class="screen" id="p-story" role="tabpanel" aria-labelledby="t-story">
+              <div class="ph-top"><img src="assets/logo-192.png" alt=""><div><b>Your story</b><small>Posted 3h ago</small></div></div>
+              <div class="notes">
+                <div><div class="bub">Studying 📚</div><div class="av">Y</div>Your note</div>
+                <div><div class="bub">Pizza night 🍕</div><div class="av on">A</div>Ayesha</div>
+              </div>
+              <div class="storyview">Weekend plans: beach, food and zero alarms 🌴</div>
+              <div class="eye">👁 12 views · ❤️ 5</div>
+              <div class="sheet">
+                <h5>Story activity</h5><small>12 views · 5 reactions</small>
+                <div class="vrow"><div class="av sm">R</div><div>Rafi<small>2m ago</small></div><span>❤️</span></div>
+                <div class="vrow"><div class="av sm">M</div><div>Mim<small>9m ago</small></div><span>😂</span></div>
+                <div class="vrow"><div class="av sm">T</div><div>Tania<small>20m ago</small></div><span>🔥</span></div>
+              </div>
+            </div>
+            <!-- profile -->
+            <div class="screen" id="p-prof" role="tabpanel" aria-labelledby="t-prof">
+              <div class="cover"></div>
+              <div class="pid"><div class="av on">N</div><div><b>Nabila</b><small>12 mutual friends</small></div></div>
+              <div class="ptabs"><span class="on">Posts</span><span>About</span><span>Friends</span><span>Photos</span></div>
+              <div class="intro">
+                <div><i>💼</i>Works at Bright Studio</div>
+                <div><i>🎓</i>Studied at Dhaka University</div>
+                <div><i>🏠</i>Lives in Dhaka</div>
+                <div><i>❤️</i>In a relationship</div>
+              </div>
+              <div class="fgrid">
+                <div><div class="av">R</div>Rafi</div><div><div class="av on">M</div>Mim</div><div><div class="av">T</div>Tania</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ================= FEATURES ================= -->
+  <section class="s" id="features">
+    <div class="wrap">
+      <h2>Everything you need to keep the chat going</h2>
+      <p class="sub">YAPZO covers messages, calls, groups, stories and your own profile, with privacy controls you can reach in a tap.</p>
+      <div class="groups">
+        <div class="grp">
+          <header><span class="chip" aria-hidden="true">⚡</span><h3>Messaging</h3></header>
+          <p>Fast chats with everything you expect, and a few things you will miss elsewhere.</p>
+          <ul>
+            <li>Text, emoji, photos, videos, voice notes, audio and files</li>
+            <li>Photos sent together appear as a neat collage</li>
+            <li>Reply with a swipe, forward, copy and save</li>
+            <li>Edit what you sent, or delete it for you or for everyone</li>
+            <li>React to any message with 6 quick reactions or pick from many more</li>
+            <li>Pin important messages and jump back to them</li>
+            <li>Typing indicator and a small photo showing the last message that was read</li>
+            <li>Search inside a chat, pick a wallpaper and a chat color</li>
+          </ul>
+        </div>
+        <div class="grp">
+          <header><span class="chip" aria-hidden="true">📞</span><h3>Voice and video calls</h3></header>
+          <p>Call anyone you chat with. It shows when the other phone is ringing.</p>
+          <ul>
+            <li>Voice and video calls with mute, speaker and camera flip</li>
+            <li>Calling, then Ringing, then connected, so you always know what is happening</li>
+            <li>Your phone rings even when YAPZO is closed</li>
+            <li>Every call appears in your chat, with a Call back button for missed ones</li>
+            <li>A full call history in its own tab</li>
+            <li>Move your own video window to any corner</li>
+          </ul>
+        </div>
+        <div class="grp">
+          <header><span class="chip" aria-hidden="true">👥</span><h3>Group chats</h3></header>
+          <p>Bring family, friends or classmates into one place.</p>
+          <ul>
+            <li>Create a group and add friends any time</li>
+            <li>See everyone in the group, with the admin marked</li>
+            <li>Admins can remove people and rename the group</li>
+            <li>Leave a group whenever you want</li>
+            <li>Mute, pin or archive any chat</li>
+          </ul>
+        </div>
+        <div class="grp">
+          <header><span class="chip" aria-hidden="true">📰</span><h3>Feed</h3></header>
+          <p>Share what is happening with your friends, in your own feed.</p>
+          <ul>
+            <li>Post text and up to 10 photos, with a feeling and an audience: Friends, Public or Only me</li>
+            <li>React with Like, Love, Care, Haha, Wow, Sad or Angry</li>
+            <li>Comment, reply to comments and like comments</li>
+            <li>Share a post to your feed, with a caption, or send it in a chat</li>
+            <li>Edit or delete your posts, and report anything that looks wrong</li>
+          </ul>
+        </div>
+        <div class="grp">
+          <header><span class="chip" aria-hidden="true">✨</span><h3>Stories and notes</h3></header>
+          <p>Light, quick moments that go away on their own.</p>
+          <ul>
+            <li>Photo or text stories that last 24 hours</li>
+            <li>See who viewed your story and who reacted</li>
+            <li>Friends can react with animated emoji or reply, and the reply lands in your chat</li>
+            <li>Notes: a short message above your photo that friends can answer</li>
+            <li>A colored ring shows new stories, a grey ring shows ones you have seen</li>
+          </ul>
+        </div>
+        <div class="grp">
+          <header><span class="chip" aria-hidden="true">🙂</span><h3>Profile and friends</h3></header>
+          <p>A profile that tells people who you are.</p>
+          <ul>
+            <li>Cover photo, profile photo, bio and status emoji</li>
+            <li>Posts, About, Friends and Photos in easy tabs</li>
+            <li>Add work, education, where you live, relationship and website</li>
+            <li>Find friends by username or scan their QR code</li>
+            <li>See mutual friends and who is active now</li>
+          </ul>
+        </div>
+        <div class="grp">
+          <header><span class="chip" aria-hidden="true">🔒</span><h3>Privacy and control</h3></header>
+          <p>You decide what others see and how the app behaves.</p>
+          <ul>
+            <li>App lock with your own PIN</li>
+            <li>Choose whether your phone, birthday, bio and friends list are visible</li>
+            <li>Turn read receipts on or off</li>
+            <li>Block people, and report users, messages and posts</li>
+            <li>Message requests keep strangers out of your main inbox</li>
+            <li>Delete your account whenever you like</li>
+          </ul>
+        </div>
+        <div class="grp">
+          <header><span class="chip" aria-hidden="true">🔔</span><h3>Notifications and looks</h3></header>
+          <p>Stay in the loop without being interrupted all day.</p>
+          <ul>
+            <li>Reply or mark as read right from a message notification</li>
+            <li>Alerts for missed calls and for reactions and comments on your posts</li>
+            <li>Light and dark themes</li>
+            <li>Choose sounds, vibration and reduced motion</li>
+            <li>No permanent notification sitting in your status bar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSTALL ================= -->
   <section class="s" id="install">
     <div class="wrap">
       <h2>Install YAPZO in three steps</h2>
@@ -157,6 +479,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
   </section>
 
+  <!-- ================= FAQ ================= -->
   <section class="s" id="faq">
     <div class="wrap">
       <h2>Questions</h2>
@@ -164,6 +487,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <details><summary>Is YAPZO free?</summary><p>Yes. Downloading and using YAPZO is free.</p></details>
         <details><summary>Why does Android show a warning when I install?</summary><p>YAPZO is installed from this website instead of the Play Store, so Android asks you to confirm. Only download the file from this page.</p></details>
         <details><summary>How do I update?</summary><p>Download the newest file from this page and install it over the old one. You don't need to uninstall first.</p></details>
+        <details><summary>How do I add friends?</summary><p>Search for a username, or scan a friend's QR code. Once they accept, you can chat, call and see each other's posts and stories.</p></details>
+        <details><summary>Who can see my posts?</summary><p>You choose for every post: Friends, Public or Only me. You can change it later by editing the post.</p></details>
+        <details><summary>Can I delete a message I sent?</summary><p>Yes. Delete it for everyone in the chat, or remove it only from your own view.</p></details>
+        <details><summary>Can I lock the app?</summary><p>Yes. Turn on App lock in your profile settings and choose a PIN. YAPZO asks for it when you come back after a while.</p></details>
         <details><summary>Is there an iPhone version?</summary><p>Not yet. YAPZO is available for Android only.</p></details>
         <details><summary>How do I contact you?</summary><p>Email us at support@yourdomain.com.</p></details>
       </div>
@@ -173,7 +500,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <section class="s end">
     <div class="wrap">
       <h2>Ready to start yapping?</h2>
-      <a class="btn" href="https://github.com/kalinsjack-max/yapzo/releases/download/v4.0/YAPZO.apk" download>Download YAPZO</a>
+      <a class="btn" href="https://github.com/kalinsjack-max/yapzo/releases/download/v5.0/YAPZO.apk" download>Download YAPZO</a>
     </div>
   </section>
 </main>
@@ -184,6 +511,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 if(!/Android/i.test(navigator.userAgent)){document.getElementById('note').hidden=false}
+// preview tabs
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function show(t,focus){
+    tabs.forEach(function(x){
+      var on=x===t;
+      x.setAttribute('aria-selected',on);
+      x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on);
+    });
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t)});
+    t.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowDown'||e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(e.key==='Home')n=tabs[0];
+      if(e.key==='End')n=tabs[tabs.length-1];
+      if(n){e.preventDefault();show(n,true)}
+    });
+  });
+})();
 </script>
 </body>
 </html>
